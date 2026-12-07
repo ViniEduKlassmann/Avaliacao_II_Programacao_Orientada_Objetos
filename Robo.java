@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public abstract class Robo {
     private int codigo;
@@ -10,10 +9,8 @@ public abstract class Robo {
     private int energia;
     private int vitorias;
     private int derrotas;
-    private ArrayList<Combate> combates;
+    private int empates;
     private int pontos;
-
-    private static ArrayList<Robo> robos = new ArrayList<Robo>();
 
     public int getCodigo(){
         return codigo;
@@ -43,6 +40,10 @@ public abstract class Robo {
         return derrotas;
     }
 
+    public int getEmpates(){
+        return empates;
+    }
+
     public int getPontos(){
         return pontos;
     }
@@ -65,12 +66,6 @@ public abstract class Robo {
             throw new Exception("Código deve ser positivo");
         }
 
-        for (Robo r : robos) {
-            if (r.codigo == codigo) {
-                throw new Exception("Código já existe, digite outro");
-            }
-        }
-
         if (nome.trim().equals("")) {
             throw new Exception("Nome não pode ser vazio");
         }
@@ -91,10 +86,16 @@ public abstract class Robo {
         this.energia = 100;
         this.vitorias = 0;
         this.derrotas = 0;
+        this.empates = 0;
         this.pontos = 0;
-        this.combates = new ArrayList<>();
+    }
 
-        robos.add(this);
+    public void restaurarDados(int energia, int vitorias, int derrotas, int empates, int pontos){
+        this.energia = energia;
+        this.vitorias = vitorias;
+        this.derrotas = derrotas;
+        this.empates = empates;
+        this.pontos = pontos;
     }
 
     public boolean estaDisponivel() {
@@ -138,7 +139,7 @@ public abstract class Robo {
     }
 
     public void regitrarVitoria(){
-        this.pontos ++;
+        this.vitorias ++;
         this.pontos += 3;
     }
 
@@ -147,11 +148,12 @@ public abstract class Robo {
     }
 
     public void regitrarEmpate(){
+        this.empates ++;
         this.pontos ++;
     }
-
-    public static ArrayList<Robo> listarRobos(){
-        return new ArrayList<>(robos);
+    
+    public void registrarFolga(){
+        this.pontos ++;
     }
 
     protected void definirTipo(String tipo){
@@ -160,20 +162,10 @@ public abstract class Robo {
 
     // Para remover robos
     public static void removerRobo(Robo robo) throws Exception{
-        if(!robos.contains(robo)){
-            throw new Exception("Robo não encontrado");
+        if(robo.vitorias > 0 || robo.derrotas > 0 || robo.empates > 0){
+            throw new Exception(robo.nome + " Esse robo já participou de um combate");
         }
-        if(!robo.combates.isEmpty()){
-            throw new Exception(robo.nome + "Este robo já participou de combates");
-        }
-
-        robos.remove(robo);
     }
-
-    public void registrarCombate(Robo adversario){
-        this.combates.add(new Combate(adversario));
-    }
-
 
     public String imprimirRobo() {
         
@@ -183,36 +175,20 @@ public abstract class Robo {
             + " | Disponível: " + (this.estaDisponivel() ? "Sim" : "Em recuperação");
     }
 
-    public static Robo buscarRobo(Scanner s) throws Exception {
-        try {
-            System.out.println("Digite o código que deseja buscar");
-            int codigo = s.nextInt();
-
-            for (Robo robo : Robo.robos) {
-                if (codigo == robo.codigo) {
-                    return robo;
-                }
-            }
-            throw new Exception("Robo " + codigo + " não encontrado");
-        } catch (Exception e) {
-            throw new Exception(e.getMessage());
-        }
-    }
-
     public int aproveitamento() {
-        //  O aproveitamento será calculado dividindo as vitórias pelo total de combates realizados e multiplicando por 100.
-        return this.combates.size() != 0 
-            ? (this.vitorias / this.combates.size()) * 100
+        int totalCombates = this.vitorias + this.derrotas + this.empates;
+
+        return totalCombates != 0
+            ? (this.vitorias * 100) / totalCombates
             : 0;
     }
 
-    public static ArrayList<Robo> ordenarRobos() {
-        ArrayList<Robo> ordenado = Robo.robos;
+    public static ArrayList<Robo> ordenarRobos(ArrayList<Robo> ordenado) {
 
         int n = ordenado.size();
         for (int i = 0; i < n - 1; i++) {
             for (int j = 0; j < n - i - 1; j++) {
-                if (ordenado.get(j).pontos == ordenado.get(j + 1).pontos) {
+                if (ordenado.get(j).codigo > ordenado.get(j + 1).codigo) {
                     // nesta sequência: maior número de vitórias, maior energia restante e menor código
                     if (ordenado.get(j).vitorias == ordenado.get(j + 1).vitorias) {
                         if (ordenado.get(j).energia == ordenado.get(j + 1).energia) {

@@ -43,22 +43,28 @@ public class Combate {
         }
 
         if (primeiro.getEnergia() == segundo.getEnergia()) {
-            System.out.println("Empate");
             //Registra o empate utilizando o metodo criado na classe robo
             primeiro.regitrarEmpate();
             //Registra o empate utilizando o metodo criado na classe robo
             segundo.regitrarEmpate();
         } else if (primeiro.getEnergia() > segundo.getEnergia()) {
-            System.out.println(primeiro.getNome() + " venceu!");
             //Registra a vitoria utilizando o metodo criado na classe robo
             primeiro.regitrarVitoria();
             //Registra a derrota utilizando o metodo criado na classe robo
             segundo.regitrarDerrota();
         } else {
-            System.out.println(segundo.getNome() + " venceu!");
             segundo.regitrarVitoria();
             //segundo.pontos += 3; Não precisa mais disso, pois o metado já faz as duas funçoes de contar vítoria e os pontos na classe
             primeiro.regitrarDerrota();
+        }
+    }
+    public static void imprimirResultado(Robo primeiro, Robo segundo){
+        if(primeiro.getEnergia() == segundo.getEnergia()){
+            System.out.println("Empate");
+        }else if(primeiro.getEnergia() > segundo.getEnergia()){
+            System.out.println(primeiro.getNome() + " venceu!");
+        }else{
+            System.out.println(segundo.getNome() + " venceu!");
         }
     }
 }
