@@ -3,7 +3,7 @@ import java.sql.DriverManager;
 import java.io.FileInputStream;
 import java.util.Properties;
 
-/* Instrução de como conectar ao banco de dados.
+/* Instrução de como conectar o banco de dados ao sistema.
 
 1. verificar na pagina Config.properties esta com a mesma porta no Xampp no mysql
 
