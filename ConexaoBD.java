@@ -3,6 +3,19 @@ import java.sql.DriverManager;
 import java.io.FileInputStream;
 import java.util.Properties;
 
+/* Instrução de como conectar ao banco de dados.
+
+1. verificar na pagina Config.properties esta com a mesma porta no Xampp no mysql
+
+2- Primeiramente é necessario rodar o scrpt do banco de dados batalhaderobos
+no Workbench, para criar criar o banco de dados e suas tabelas para que o projeto
+para que o projeto possa adicionar os dados dentro do Bando.
+
+3. Executar a classe ConexaoBD.java para testar a conexão.
+
+4. Depois que confirmar que a conexão está correta pode executar a classe main 
+.*/
+
 public class ConexaoBD {
     private static Connection conn;
     public static Connection getConnection() throws Exception{
@@ -44,10 +57,11 @@ public class ConexaoBD {
         try{
             getConnection();
             System.out.println("Conexão realizada com sucesso!");
-        }catch (Exception e) {
+        
+        closeConnect();
+
+        } catch (Exception e) {
             System.out.println(e.getMessage());
-        }finally{
-            closeConnect();
         }
     }
 }

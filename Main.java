@@ -10,43 +10,9 @@ public class Main {
         return RoboDAO.getRobo(codigo);
     }
 
-    public static void cadastrarDemonstracao() throws Exception{
-
-        if(!RoboDAO.codigoExiste(1)){
-            RoboDAO.cadastrar(new RoboOfensivo(1, "Bumblebee", 30, 10));
-        }
-
-        if(!RoboDAO.codigoExiste(2)){
-            RoboDAO.cadastrar(new RoboOfensivo(2, "Optimus Prime", 30, 15));
-        }
-
-        if(!RoboDAO.codigoExiste(3)){
-            RoboDAO.cadastrar(new RoboDefensivo(3, "Ironhide", 20, 10));
-        }
-
-        if(!RoboDAO.codigoExiste(4)){
-            RoboDAO.cadastrar(new RoboDefensivo(4, "Megatron", 30, 10));
-        }
-
-        if(!RoboDAO.codigoExiste(5)){
-            RoboDAO.cadastrar(new RoboEquilibrado(5, "Metabee", 20, 10));
-        }
-
-        if(!RoboDAO.codigoExiste(6)){
-            RoboDAO.cadastrar(new RoboEquilibrado(6, "Starscream", 30, 10));
-        }
-    }
-
     public static void main(String[] args) {
         int opt = -1;
         Scanner s = new Scanner(System.in);
-
-        try{
-            cadastrarDemonstracao();
-
-        }catch(Exception e){
-            System.out.println("Erro ao cadastrar robos de demonstração: " + e.getMessage());
-        }
 
         do {
             System.out.println("Campeonato de Robos");
@@ -76,16 +42,16 @@ public class Main {
                         int codigo = s.nextInt();
 
                         if(RoboDAO.codigoExiste(codigo)){
-                            throw new Exception("Código já existe, digite outro");
+                            throw new Exception("Código já existe, digite outro para achar o robo");
                         }
 
-                        System.out.println("Digite o nome");
+                        System.out.println("Digite o nome:");
                         String nome = s.next();
 
-                        System.out.println("Digite o ataque");
+                        System.out.println("Digite o valor do ataque:");
                         int ataque = s.nextInt();
 
-                        System.out.println("Digite a defesa");
+                        System.out.println("Digite a defesa:");
                         int defesa = s.nextInt();
 
                         System.out.println("Escolha o tipo de Robo Entre(1 - Ofensivo, 2 - Defensivo e 3 - Equilibrado)");
