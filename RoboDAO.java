@@ -115,7 +115,7 @@ public class RoboDAO {
 
         return robo;
     }
-    // atenção
+    
     private static Robo roboBD(ResultSet rs) throws Exception{
         int codigo = rs.getInt("codigo");
         String nome = rs.getString("nome");
@@ -216,7 +216,7 @@ public class RoboDAO {
                     conn.rollback();
                 }
             }catch(Exception erro){
-                e.addSuppressed(erro);
+                System.out.println("Erro ao desfazer a transação.");
             }
 
             ConexaoBD.closeConnect();
